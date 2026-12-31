@@ -1,7 +1,6 @@
 package com.jchojdak.jproxima.impl.data.join;
 
 import com.jchojdak.jproxima.data.DataFrame;
-
 import java.util.List;
 
 /**
@@ -17,8 +16,7 @@ final class LeftJoin extends BaseJoin {
             List<String> leftKeys,
             List<String> rightKeys,
             String leftSuffix,
-            String rightSuffix
-    ) {
+            String rightSuffix) {
         JoinResultHolder holder = new JoinResultHolder(left, right, rightSuffix);
 
         int leftRows = left.getColumn(left.getColumnNames().getFirst()).size();

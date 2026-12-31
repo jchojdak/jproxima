@@ -3,15 +3,14 @@ package com.jchojdak.jproxima.impl.io.csv;
 import com.jchojdak.jproxima.data.*;
 import com.jchojdak.jproxima.impl.io.type.TypeInferrer;
 import com.jchojdak.jproxima.impl.io.type.ValueConverter;
-import org.apache.commons.csv.CSVFormat;
-import org.apache.commons.csv.CSVParser;
-import org.apache.commons.csv.CSVRecord;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVParser;
+import org.apache.commons.csv.CSVRecord;
 
 /**
  * Parses CSV files into DataFrames.
@@ -115,10 +114,7 @@ final class CsvParser {
         return buffers;
     }
 
-    private void addRow(CSVRecord row,
-                        int columnCount,
-                        List<List<Object>> buffers,
-                        DataType[] types) {
+    private void addRow(CSVRecord row, int columnCount, List<List<Object>> buffers, DataType[] types) {
 
         for (int i = 0; i < columnCount && i < row.size(); i++) {
             Object value = converter.convert(row.get(i), types[i]);
@@ -126,10 +122,8 @@ final class CsvParser {
         }
     }
 
-    private void flushBuffers(DataFrameBuilder builder,
-                              String[] columnNames,
-                              DataType[] types,
-                              List<List<Object>> buffers) {
+    private void flushBuffers(
+            DataFrameBuilder builder, String[] columnNames, DataType[] types, List<List<Object>> buffers) {
 
         for (int i = 0; i < columnNames.length; i++) {
             List<Object> columnBuffer = buffers.get(i);
@@ -142,7 +136,8 @@ final class CsvParser {
     }
 
     private CSVFormat buildCsvFormat() {
-        CSVFormat.Builder builder = CSVFormat.DEFAULT.builder()
+        CSVFormat.Builder builder = CSVFormat.DEFAULT
+                .builder()
                 .setDelimiter(config.delimiter())
                 .setQuote(config.quote())
                 .setEscape(config.escape())
@@ -169,8 +164,7 @@ final class CsvParser {
     private String[] extractHeaderNames(CSVParser parser) {
         String[] headers = new String[parser.getHeaderMap().size()];
 
-        parser.getHeaderMap()
-                .forEach((name, index) -> headers[index] = name);
+        parser.getHeaderMap().forEach((name, index) -> headers[index] = name);
 
         return headers;
     }

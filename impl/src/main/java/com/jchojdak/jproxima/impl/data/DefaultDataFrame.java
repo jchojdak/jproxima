@@ -6,7 +6,6 @@ import com.jchojdak.jproxima.data.JoinType;
 import com.jchojdak.jproxima.impl.data.join.DataFrameJoiner;
 import com.jchojdak.jproxima.impl.io.csv.CsvWriter;
 import com.jchojdak.jproxima.impl.io.excel.ExcelWriter;
-
 import java.util.*;
 
 /**
@@ -258,17 +257,8 @@ class DefaultDataFrame implements DataFrame {
             List<String> leftKeys,
             List<String> rightKeys,
             String leftSuffix,
-            String rightSuffix
-    ) {
-        return DataFrameJoiner.join(
-                this,
-                other,
-                type,
-                leftKeys,
-                rightKeys,
-                leftSuffix,
-                rightSuffix
-        );
+            String rightSuffix) {
+        return DataFrameJoiner.join(this, other, type, leftKeys, rightKeys, leftSuffix, rightSuffix);
     }
 
     private int[] calculateColumnWidths(String[] columnNames, int rowsToShow) {

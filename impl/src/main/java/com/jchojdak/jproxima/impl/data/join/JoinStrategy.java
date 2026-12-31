@@ -1,7 +1,6 @@
 package com.jchojdak.jproxima.impl.data.join;
 
 import com.jchojdak.jproxima.data.DataFrame;
-
 import java.util.List;
 
 /**
@@ -18,6 +17,5 @@ public interface JoinStrategy {
             List<String> leftKeys,
             List<String> rightKeys,
             String leftSuffix,
-            String rightSuffix
-    );
+            String rightSuffix);
 }

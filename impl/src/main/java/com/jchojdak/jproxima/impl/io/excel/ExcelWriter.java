@@ -2,22 +2,20 @@ package com.jchojdak.jproxima.impl.io.excel;
 
 import com.jchojdak.jproxima.data.Column;
 import com.jchojdak.jproxima.data.DataFrame;
-import org.dhatim.fastexcel.Workbook;
-import org.dhatim.fastexcel.Worksheet;
-
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import org.dhatim.fastexcel.Workbook;
+import org.dhatim.fastexcel.Worksheet;
 
 /**
  * Writes DataFrame to Excel (.xlsx) files.
  */
 public class ExcelWriter {
 
-    private ExcelWriter() {
-    }
+    private ExcelWriter() {}
 
     /**
      * Writes the given DataFrame to an Excel file at the specified path.
@@ -42,14 +40,12 @@ public class ExcelWriter {
             return;
         }
 
-        List<Column> columns = columnNames.stream()
-                .map(dataFrame::getColumn)
-                .toList();
+        List<Column> columns = columnNames.stream().map(dataFrame::getColumn).toList();
 
         int rowCount = dataFrame.rowCount();
 
         try (OutputStream os = Files.newOutputStream(path);
-             Workbook wb = new Workbook(os, "jproxima", "1.0")) {
+                Workbook wb = new Workbook(os, "jproxima", "1.0")) {
 
             Worksheet sheet = wb.newWorksheet("sheet1");
 

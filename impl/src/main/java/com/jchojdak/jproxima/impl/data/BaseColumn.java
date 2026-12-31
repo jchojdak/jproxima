@@ -2,7 +2,6 @@ package com.jchojdak.jproxima.impl.data;
 
 import com.jchojdak.jproxima.data.Column;
 import com.jchojdak.jproxima.data.DataType;
-
 import java.util.BitSet;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -65,9 +64,7 @@ abstract sealed class BaseColumn implements Column
             return false;
         }
 
-        if (this.size != other.size() ||
-                this.type != other.getType() ||
-                !this.name.equals(other.getName())) {
+        if (this.size != other.size() || this.type != other.getType() || !this.name.equals(other.getName())) {
             return false;
         }
 
@@ -109,13 +106,11 @@ abstract sealed class BaseColumn implements Column
         StringBuilder sb = new StringBuilder();
         sb.append(name).append(" [").append(type).append("]: ");
 
-        String content = IntStream.range(0, endLimit)
-                .mapToObj(this::valueToString)
-                .collect(Collectors.joining(", "));
+        String content =
+                IntStream.range(0, endLimit).mapToObj(this::valueToString).collect(Collectors.joining(", "));
         sb.append(content);
 
-        if (size > displayLimit)
-            sb.append(", ...");
+        if (size > displayLimit) sb.append(", ...");
 
         return sb.toString();
     }

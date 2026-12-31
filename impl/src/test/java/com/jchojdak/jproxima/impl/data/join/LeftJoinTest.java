@@ -1,12 +1,11 @@
 package com.jchojdak.jproxima.impl.data.join;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.jchojdak.jproxima.data.DataFrame;
 import com.jchojdak.jproxima.data.DataFrameBuilder;
-import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 class LeftJoinTest {
 
@@ -24,23 +23,16 @@ class LeftJoinTest {
         //  3 | 85
 
         DataFrame left = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2, 3})
-                .addColumn("name", new Object[]{"Alice", "Bob", "Carol"})
+                .addColumn("id", new Object[] {1, 2, 3})
+                .addColumn("name", new Object[] {"Alice", "Bob", "Carol"})
                 .build();
 
         DataFrame right = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 3})
-                .addColumn("score", new Object[]{90, 85})
+                .addColumn("id", new Object[] {1, 3})
+                .addColumn("score", new Object[] {90, 85})
                 .build();
 
-        DataFrame result = new LeftJoin().join(
-                left,
-                right,
-                List.of("id"),
-                List.of("id"),
-                "_x",
-                "_y"
-        );
+        DataFrame result = new LeftJoin().join(left, right, List.of("id"), List.of("id"), "_x", "_y");
 
         assertAll(
                 () -> assertNotNull(result),
@@ -59,8 +51,7 @@ class LeftJoinTest {
                 // row 2 -> 3 + Carol + 85
                 () -> assertEquals(3, result.getColumn("id").get(2)),
                 () -> assertEquals("Carol", result.getColumn("name").get(2)),
-                () -> assertEquals(85, result.getColumn("score").get(2))
-        );
+                () -> assertEquals(85, result.getColumn("score").get(2)));
     }
 
     @Test
@@ -76,25 +67,19 @@ class LeftJoinTest {
         // 2  | DE      | 80
 
         DataFrame left = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2})
-                .addColumn("country", new Object[]{"PL", "DE"})
-                .addColumn("name", new Object[]{"Alice", "Bob"})
+                .addColumn("id", new Object[] {1, 2})
+                .addColumn("country", new Object[] {"PL", "DE"})
+                .addColumn("name", new Object[] {"Alice", "Bob"})
                 .build();
 
         DataFrame right = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2})
-                .addColumn("country", new Object[]{"PL", "PL"})
-                .addColumn("score", new Object[]{90, 80})
+                .addColumn("id", new Object[] {1, 2})
+                .addColumn("country", new Object[] {"PL", "PL"})
+                .addColumn("score", new Object[] {90, 80})
                 .build();
 
-        DataFrame result = new LeftJoin().join(
-                left,
-                right,
-                List.of("id", "country"),
-                List.of("id", "country"),
-                "_x",
-                "_y"
-        );
+        DataFrame result =
+                new LeftJoin().join(left, right, List.of("id", "country"), List.of("id", "country"), "_x", "_y");
 
         assertAll(
                 () -> assertNotNull(result),
@@ -110,7 +95,6 @@ class LeftJoinTest {
                 () -> assertEquals(2, result.getColumn("id").get(1)),
                 () -> assertEquals("DE", result.getColumn("country").get(1)),
                 () -> assertEquals("Bob", result.getColumn("name").get(1)),
-                () -> assertTrue(result.getColumn("score").isNull(1))
-        );
+                () -> assertTrue(result.getColumn("score").isNull(1)));
     }
 }

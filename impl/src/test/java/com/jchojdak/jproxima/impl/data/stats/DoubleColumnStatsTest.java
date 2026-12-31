@@ -1,14 +1,13 @@
 package com.jchojdak.jproxima.impl.data.stats;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import com.jchojdak.jproxima.data.ColumnStats;
 import com.jchojdak.jproxima.data.DoubleColumn;
 import com.jchojdak.jproxima.data.DoubleColumnBuilder;
-import org.junit.jupiter.api.Test;
-
 import java.util.concurrent.CountDownLatch;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
 
 class DoubleColumnStatsTest {
 
@@ -16,7 +15,7 @@ class DoubleColumnStatsTest {
     void shouldReturnMinValue() {
         DoubleColumn column = DoubleColumnBuilder.init()
                 .name("numbers")
-                .add(new double[]{5.5, 2.2, 9.9, 1.1, 7.7})
+                .add(new double[] {5.5, 2.2, 9.9, 1.1, 7.7})
                 .build();
 
         ColumnStats stats = new DoubleColumnStats(column);
@@ -28,7 +27,7 @@ class DoubleColumnStatsTest {
     void shouldReturnMaxValue() {
         DoubleColumn column = DoubleColumnBuilder.init()
                 .name("numbers")
-                .add(new double[]{5.5, 2.2, 9.9, 1.1, 7.7})
+                .add(new double[] {5.5, 2.2, 9.9, 1.1, 7.7})
                 .build();
 
         ColumnStats stats = new DoubleColumnStats(column);
@@ -40,7 +39,7 @@ class DoubleColumnStatsTest {
     void shouldReturnAverageValue() {
         DoubleColumn column = DoubleColumnBuilder.init()
                 .name("numbers")
-                .add(new double[]{1.0, 2.0, 3.0, 4.0})
+                .add(new double[] {1.0, 2.0, 3.0, 4.0})
                 .build();
 
         ColumnStats stats = new DoubleColumnStats(column);
@@ -52,7 +51,7 @@ class DoubleColumnStatsTest {
     void shouldReturnSumValue() {
         DoubleColumn column = DoubleColumnBuilder.init()
                 .name("numbers")
-                .add(new double[]{1.0, 2.0, 3.0, 4.0})
+                .add(new double[] {1.0, 2.0, 3.0, 4.0})
                 .build();
 
         ColumnStats stats = new DoubleColumnStats(column);
@@ -94,11 +93,8 @@ class DoubleColumnStatsTest {
 
     @Test
     void shouldThrowExceptionWhenCalculatingMinForEmptyColumn() {
-        DoubleColumn column = DoubleColumnBuilder.init()
-                .name("numbers")
-                .addNull()
-                .addNull()
-                .build();
+        DoubleColumn column =
+                DoubleColumnBuilder.init().name("numbers").addNull().addNull().build();
 
         ColumnStats stats = new DoubleColumnStats(column);
 
@@ -107,11 +103,8 @@ class DoubleColumnStatsTest {
 
     @Test
     void shouldThrowExceptionWhenCalculatingMaxForEmptyColumn() {
-        DoubleColumn column = DoubleColumnBuilder.init()
-                .name("numbers")
-                .addNull()
-                .addNull()
-                .build();
+        DoubleColumn column =
+                DoubleColumnBuilder.init().name("numbers").addNull().addNull().build();
 
         ColumnStats stats = new DoubleColumnStats(column);
 
@@ -120,11 +113,8 @@ class DoubleColumnStatsTest {
 
     @Test
     void shouldThrowExceptionWhenCalculatingAverageForEmptyColumn() {
-        DoubleColumn column = DoubleColumnBuilder.init()
-                .name("numbers")
-                .addNull()
-                .addNull()
-                .build();
+        DoubleColumn column =
+                DoubleColumnBuilder.init().name("numbers").addNull().addNull().build();
 
         ColumnStats stats = new DoubleColumnStats(column);
 
@@ -135,7 +125,7 @@ class DoubleColumnStatsTest {
     void shouldReturnConsistentResultsUnderConcurrentAccess() throws InterruptedException {
         DoubleColumn column = DoubleColumnBuilder.init()
                 .name("numbers")
-                .add(new double[]{5.5, 2.2, 9.9, 1.1, 7.7})
+                .add(new double[] {5.5, 2.2, 9.9, 1.1, 7.7})
                 .build();
 
         ColumnStats stats = new DoubleColumnStats(column);
@@ -151,16 +141,17 @@ class DoubleColumnStatsTest {
         for (int i = 0; i < threadCount; i++) {
             final int idx = i;
             new Thread(() -> {
-                ready.countDown();
-                try {
-                    start.await();
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-                minResults[idx] = stats.min();
-                maxResults[idx] = stats.max();
-                done.countDown();
-            }).start();
+                        ready.countDown();
+                        try {
+                            start.await();
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                        }
+                        minResults[idx] = stats.min();
+                        maxResults[idx] = stats.max();
+                        done.countDown();
+                    })
+                    .start();
         }
 
         ready.await();

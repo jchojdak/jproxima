@@ -1,7 +1,6 @@
 package com.jchojdak.jproxima.impl.io.type;
 
 import com.jchojdak.jproxima.data.DataType;
-
 import java.util.List;
 
 /**

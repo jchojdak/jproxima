@@ -79,7 +79,8 @@ dependencies {
 ### End-to-end example
 
 ```java
-import com.jchojdak.jproxima.data.*;
+import com.jchojdak.jproxima.data.DataFrame;
+import com.jchojdak.jproxima.data.JoinType;
 import com.jchojdak.jproxima.io.DataFrameReader;
 
 public class Example {
@@ -97,14 +98,7 @@ public class Example {
                 .build();
 
         // 2. Join DataFrames
-        DataFrame joined = customers.join(
-                orders,
-                JoinType.INNER,
-                "customer_id",
-                "customer_id",
-                "_x",
-                "_y"
-        );
+        DataFrame joined = customers.join(orders, JoinType.INNER, "customer_id", "customer_id", "_x", "_y");
 
         // 3. Select and manipulate data
         DataFrame selected = joined.getColumns("customer_id", "name", "amount");
@@ -124,14 +118,7 @@ public class Example {
                         Sum: %s
                         Count: %d
                         Nulls: %d
-                        """,
-                stats.min(),
-                stats.max(),
-                stats.avg(),
-                stats.sum(),
-                stats.count(),
-                stats.nullCount()
-        );
+                        """, stats.min(), stats.max(), stats.avg(), stats.sum(), stats.count(), stats.nullCount());
 
         // 6. Access values
         String firstName = joined.getColumn("name").get(0).toString();

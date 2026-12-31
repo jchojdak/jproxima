@@ -2,7 +2,6 @@ package com.jchojdak.jproxima.impl.io.csv;
 
 import com.jchojdak.jproxima.data.DataFrame;
 import com.jchojdak.jproxima.io.read.CsvReaderBuilder;
-
 import java.nio.charset.Charset;
 import java.nio.file.Path;
 

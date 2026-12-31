@@ -1,7 +1,6 @@
 package com.jchojdak.jproxima.io.read;
 
 import com.jchojdak.jproxima.data.DataFrame;
-
 import java.nio.charset.Charset;
 
 /**

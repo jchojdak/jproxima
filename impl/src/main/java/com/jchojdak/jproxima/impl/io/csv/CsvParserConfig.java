@@ -17,14 +17,7 @@ import java.nio.charset.StandardCharsets;
  * @param nullValue string value representing null
  */
 record CsvParserConfig(
-        char delimiter,
-        boolean hasHeader,
-        char quote,
-        char escape,
-        Charset encoding,
-        int skipRows,
-        String nullValue
-) {
+        char delimiter, boolean hasHeader, char quote, char escape, Charset encoding, int skipRows, String nullValue) {
 
     private static final char DEFAULT_DELIMITER = ',';
     private static final boolean DEFAULT_HAS_HEADER = true;
@@ -94,15 +87,7 @@ record CsvParserConfig(
         }
 
         CsvParserConfig build() {
-            return new CsvParserConfig(
-                    delimiter,
-                    hasHeader,
-                    quote,
-                    escape,
-                    encoding,
-                    skipRows,
-                    nullValue
-            );
+            return new CsvParserConfig(delimiter, hasHeader, quote, escape, encoding, skipRows, nullValue);
         }
     }
 }

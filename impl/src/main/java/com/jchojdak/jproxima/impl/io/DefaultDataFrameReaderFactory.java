@@ -6,7 +6,6 @@ import com.jchojdak.jproxima.impl.io.excel.DefaultExcelReaderBuilder;
 import com.jchojdak.jproxima.io.read.CsvReaderBuilder;
 import com.jchojdak.jproxima.io.read.ExcelReaderBuilder;
 import com.jchojdak.jproxima.io.spi.DataFrameReaderFactory;
-
 import java.nio.file.Path;
 
 /**

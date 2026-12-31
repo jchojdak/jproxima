@@ -2,7 +2,6 @@ package com.jchojdak.jproxima.impl.io.excel;
 
 import com.jchojdak.jproxima.data.DataFrame;
 import com.jchojdak.jproxima.io.read.ExcelReaderBuilder;
-
 import java.nio.file.Path;
 
 /**
@@ -45,4 +44,3 @@ public final class DefaultExcelReaderBuilder implements ExcelReaderBuilder {
         return parser.parse();
     }
 }
-

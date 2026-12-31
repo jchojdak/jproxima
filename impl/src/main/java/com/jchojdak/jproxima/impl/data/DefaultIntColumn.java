@@ -4,7 +4,6 @@ import com.jchojdak.jproxima.data.ColumnStats;
 import com.jchojdak.jproxima.data.DataType;
 import com.jchojdak.jproxima.data.IntColumn;
 import com.jchojdak.jproxima.impl.data.stats.IntColumnStats;
-
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.concurrent.atomic.AtomicReference;

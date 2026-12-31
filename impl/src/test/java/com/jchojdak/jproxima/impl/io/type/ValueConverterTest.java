@@ -1,15 +1,14 @@
 package com.jchojdak.jproxima.impl.io.type;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.jchojdak.jproxima.data.DataType;
+import java.util.Arrays;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
-
-import java.util.Arrays;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class ValueConverterTest {
 
@@ -18,12 +17,12 @@ class ValueConverterTest {
 
     @ParameterizedTest
     @CsvSource({
-            "777,INTEGER,777",
-            "1.234,DOUBLE,1.234",
-            "true,BOOLEAN,true",
-            "false,BOOLEAN,false",
-            "i love pizza,STRING,i love pizza",
-            "NULL,STRING,"
+        "777,INTEGER,777",
+        "1.234,DOUBLE,1.234",
+        "true,BOOLEAN,true",
+        "false,BOOLEAN,false",
+        "i love pizza,STRING,i love pizza",
+        "NULL,STRING,"
     })
     void shouldConvertCorrectly(String input, String type, String expected) {
         DataType dataType = DataType.valueOf(type);
@@ -61,7 +60,7 @@ class ValueConverterTest {
         List<String> input = Arrays.asList("1", "invalid", "3", "also_invalid");
         Object[] result = converter.convertAll(input, DataType.INTEGER);
 
-        Object[] expected = new Object[]{1, "invalid", 3, "also_invalid"};
+        Object[] expected = new Object[] {1, "invalid", 3, "also_invalid"};
         assertArrayEquals(expected, result);
     }
 
@@ -70,7 +69,7 @@ class ValueConverterTest {
         List<String> input = Arrays.asList("1.5", "not_a_number", "2.7");
         Object[] result = converter.convertAll(input, DataType.DOUBLE);
 
-        Object[] expected = new Object[]{1.5, "not_a_number", 2.7};
+        Object[] expected = new Object[] {1.5, "not_a_number", 2.7};
         assertArrayEquals(expected, result);
     }
 
@@ -79,7 +78,7 @@ class ValueConverterTest {
         List<String> input = Arrays.asList("1", "2", "3", "NULL", "5");
         Object[] result = converter.convertAll(input, DataType.INTEGER);
 
-        Object[] expected = new Object[]{1, 2, 3, null, 5};
+        Object[] expected = new Object[] {1, 2, 3, null, 5};
         assertArrayEquals(expected, result);
     }
 
@@ -88,7 +87,7 @@ class ValueConverterTest {
         List<String> input = Arrays.asList("1.11", "2.22", "NULL", "3.33");
         Object[] result = converter.convertAll(input, DataType.DOUBLE);
 
-        Object[] expected = new Object[]{1.11, 2.22, null, 3.33};
+        Object[] expected = new Object[] {1.11, 2.22, null, 3.33};
         assertArrayEquals(expected, result);
     }
 
@@ -97,7 +96,7 @@ class ValueConverterTest {
         List<String> input = Arrays.asList("true", "false", "NULL", "true");
         Object[] result = converter.convertAll(input, DataType.BOOLEAN);
 
-        Object[] expected = new Object[]{true, false, null, true};
+        Object[] expected = new Object[] {true, false, null, true};
         assertArrayEquals(expected, result);
     }
 
@@ -106,7 +105,7 @@ class ValueConverterTest {
         List<String> input = Arrays.asList("i", "love", "NULL", "pizza");
         Object[] result = converter.convertAll(input, DataType.STRING);
 
-        Object[] expected = new Object[]{"i", "love", null, "pizza"};
+        Object[] expected = new Object[] {"i", "love", null, "pizza"};
         assertArrayEquals(expected, result);
     }
 
@@ -117,5 +116,4 @@ class ValueConverterTest {
 
         assertEquals(0, result.length);
     }
-
 }

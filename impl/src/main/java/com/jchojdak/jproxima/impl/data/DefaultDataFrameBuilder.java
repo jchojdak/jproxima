@@ -4,7 +4,6 @@ import com.jchojdak.jproxima.data.Column;
 import com.jchojdak.jproxima.data.DataFrame;
 import com.jchojdak.jproxima.data.DataFrameBuilder;
 import com.jchojdak.jproxima.data.DataType;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 

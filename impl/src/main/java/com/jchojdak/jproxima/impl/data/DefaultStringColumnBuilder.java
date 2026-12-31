@@ -2,7 +2,6 @@ package com.jchojdak.jproxima.impl.data;
 
 import com.jchojdak.jproxima.data.StringColumn;
 import com.jchojdak.jproxima.data.StringColumnBuilder;
-
 import java.util.Arrays;
 
 /**

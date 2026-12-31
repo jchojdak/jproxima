@@ -1,7 +1,6 @@
 package com.jchojdak.jproxima.impl.data.join;
 
 import com.jchojdak.jproxima.data.*;
-
 import java.util.*;
 
 /**
@@ -72,7 +71,8 @@ abstract class BaseJoin implements JoinStrategy {
      * Checks whether two rows from left and right DataFrames match
      * based on the provided join keys.
      */
-    protected boolean matches(DataFrame left, int leftRow, DataFrame right, int rightRow, List<String> leftKeys, List<String> rightKeys) {
+    protected boolean matches(
+            DataFrame left, int leftRow, DataFrame right, int rightRow, List<String> leftKeys, List<String> rightKeys) {
         for (int k = 0; k < leftKeys.size(); k++) {
             Object leftValue = left.getColumn(leftKeys.get(k)).get(leftRow);
             Object rightValue = right.getColumn(rightKeys.get(k)).get(rightRow);
