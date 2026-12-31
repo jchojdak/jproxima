@@ -87,8 +87,10 @@ public class Example {
     public static void main(String[] args) {
 
         // 1. Read CSV files
-        DataFrame customers =
-                DataFrameReader.csv("customers.csv").delimiter(',').header(true).build();
+        DataFrame customers = DataFrameReader.csv("customers.csv")
+                .delimiter(',')
+                .header(true)
+                .build();
 
         DataFrame orders = DataFrameReader.excel("orders.xlsx")
                 .sheet("orders1")
