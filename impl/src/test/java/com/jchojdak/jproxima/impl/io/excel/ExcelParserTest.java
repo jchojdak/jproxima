@@ -1,33 +1,29 @@
 package com.jchojdak.jproxima.impl.io.excel;
 
-import com.jchojdak.jproxima.data.DataFrame;
-import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
 
+import com.jchojdak.jproxima.data.DataFrame;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 import java.util.Objects;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 class ExcelParserTest {
 
     @SuppressWarnings("SameParameterValue")
     private Path getExcelPath(String fileName) throws URISyntaxException {
-        return Paths.get(
-                Objects.requireNonNull(getClass().getClassLoader().getResource("excel/" + fileName)).toURI()
-        );
+        return Paths.get(Objects.requireNonNull(getClass().getClassLoader().getResource("excel/" + fileName))
+                .toURI());
     }
 
     @Test
     void shouldParseExcelFileCorrectly() throws Exception {
         Path path = getExcelPath("test_data.xlsx");
 
-        ExcelParserConfig config = ExcelParserConfig.builder()
-                .hasHeader(true)
-                .sheetIndex(0)
-                .build();
+        ExcelParserConfig config =
+                ExcelParserConfig.builder().hasHeader(true).sheetIndex(0).build();
 
         ExcelParser parser = new ExcelParser(path, config);
         DataFrame df = parser.parse();
@@ -35,18 +31,15 @@ class ExcelParserTest {
         assertAll(
                 () -> assertNotNull(df),
                 () -> assertEquals(4, df.columnCount()),
-                () -> assertLinesMatch(List.of("id", "name", "age", "active"), df.getColumnNames())
-        );
+                () -> assertLinesMatch(List.of("id", "name", "age", "active"), df.getColumnNames()));
     }
 
     @Test
     void shouldThrowExceptionWhenFileDoesNotExist() {
         Path path = Paths.get("not_exist_file.xlsx");
 
-        ExcelParserConfig config = ExcelParserConfig.builder()
-                .hasHeader(true)
-                .sheetIndex(0)
-                .build();
+        ExcelParserConfig config =
+                ExcelParserConfig.builder().hasHeader(true).sheetIndex(0).build();
 
         ExcelParser parser = new ExcelParser(path, config);
 
@@ -73,10 +66,8 @@ class ExcelParserTest {
     void shouldThrowWhenSheetIndexNotFound() throws Exception {
         Path path = getExcelPath("test_data.xlsx");
 
-        ExcelParserConfig config = ExcelParserConfig.builder()
-                .hasHeader(true)
-                .sheetIndex(999)
-                .build();
+        ExcelParserConfig config =
+                ExcelParserConfig.builder().hasHeader(true).sheetIndex(999).build();
 
         ExcelParser parser = new ExcelParser(path, config);
 

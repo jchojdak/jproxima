@@ -1,9 +1,6 @@
 package com.jchojdak.jproxima.impl.io.csv;
 
 import com.jchojdak.jproxima.data.*;
-import org.apache.commons.csv.CSVFormat;
-import org.apache.commons.csv.CSVPrinter;
-
 import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -11,14 +8,15 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import org.apache.commons.csv.CSVFormat;
+import org.apache.commons.csv.CSVPrinter;
 
 /**
  * Validates and writes data to CSV format.
  */
 public class CsvWriter {
 
-    private CsvWriter() {
-    }
+    private CsvWriter() {}
 
     public static void write(String path, Collection<Column> columns) {
         write(Path.of(path), columns);
@@ -26,7 +24,7 @@ public class CsvWriter {
 
     public static void write(Path path, Collection<Column> columns) {
         try (BufferedWriter writer = Files.newBufferedWriter(path);
-             CSVPrinter csvPrinter = new CSVPrinter(writer, CSVFormat.DEFAULT)) {
+                CSVPrinter csvPrinter = new CSVPrinter(writer, CSVFormat.DEFAULT)) {
 
             List<Column> columnList = new ArrayList<>(columns);
 
@@ -60,8 +58,7 @@ public class CsvWriter {
     }
 
     private static ColumnWriter createWriter(Column column) {
-        return (index, printer) ->
-                printer.print(column.isNull(index) ? "" : column.get(index));
+        return (index, printer) -> printer.print(column.isNull(index) ? "" : column.get(index));
     }
 
     @FunctionalInterface

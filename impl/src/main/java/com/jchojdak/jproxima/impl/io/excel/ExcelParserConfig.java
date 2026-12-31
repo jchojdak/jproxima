@@ -9,11 +9,7 @@ package com.jchojdak.jproxima.impl.io.excel;
  * @param sheetName  the name of the sheet to parse (overrides sheetIndex if provided)
  * @param hasHeader  whether the first row is a header
  */
-record ExcelParserConfig(
-        int sheetIndex,
-        String sheetName,
-        boolean hasHeader
-) {
+record ExcelParserConfig(int sheetIndex, String sheetName, boolean hasHeader) {
 
     private static final int DEFAULT_SHEET_INDEX = 0;
     private static final String DEFAULT_SHEET_NAME = null;
@@ -45,11 +41,7 @@ record ExcelParserConfig(
         }
 
         ExcelParserConfig build() {
-            return new ExcelParserConfig(
-                    sheetIndex,
-                    sheetName,
-                    hasHeader
-            );
+            return new ExcelParserConfig(sheetIndex, sheetName, hasHeader);
         }
     }
 }

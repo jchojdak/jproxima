@@ -1,12 +1,11 @@
 package com.jchojdak.jproxima.impl.data.join;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.jchojdak.jproxima.data.DataFrame;
 import com.jchojdak.jproxima.data.DataFrameBuilder;
-import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 class RightJoinTest {
 
@@ -25,23 +24,16 @@ class RightJoinTest {
         //  4 | 70
 
         DataFrame left = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2, 3})
-                .addColumn("name", new Object[]{"Alice", "Bob", "Carol"})
+                .addColumn("id", new Object[] {1, 2, 3})
+                .addColumn("name", new Object[] {"Alice", "Bob", "Carol"})
                 .build();
 
         DataFrame right = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 3, 4})
-                .addColumn("score", new Object[]{90, 85, 70})
+                .addColumn("id", new Object[] {1, 3, 4})
+                .addColumn("score", new Object[] {90, 85, 70})
                 .build();
 
-        DataFrame result = new RightJoin().join(
-                left,
-                right,
-                List.of("id"),
-                List.of("id"),
-                "_x",
-                "_y"
-        );
+        DataFrame result = new RightJoin().join(left, right, List.of("id"), List.of("id"), "_x", "_y");
 
         assertAll(
                 () -> assertNotNull(result),
@@ -57,8 +49,7 @@ class RightJoinTest {
 
                 // row 2 -> 4 + null + 70
                 () -> assertTrue(result.getColumn("name").isNull(2)),
-                () -> assertEquals(70, result.getColumn("score").get(2))
-        );
+                () -> assertEquals(70, result.getColumn("score").get(2)));
     }
 
     @Test
@@ -74,25 +65,19 @@ class RightJoinTest {
         // 2  | DE      | 80
 
         DataFrame left = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2})
-                .addColumn("country", new Object[]{"PL", "PL"})
-                .addColumn("name", new Object[]{"Alice", "Bob"})
+                .addColumn("id", new Object[] {1, 2})
+                .addColumn("country", new Object[] {"PL", "PL"})
+                .addColumn("name", new Object[] {"Alice", "Bob"})
                 .build();
 
         DataFrame right = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2})
-                .addColumn("country", new Object[]{"PL", "DE"})
-                .addColumn("score", new Object[]{90, 80})
+                .addColumn("id", new Object[] {1, 2})
+                .addColumn("country", new Object[] {"PL", "DE"})
+                .addColumn("score", new Object[] {90, 80})
                 .build();
 
-        DataFrame result = new RightJoin().join(
-                left,
-                right,
-                List.of("id", "country"),
-                List.of("id", "country"),
-                "_x",
-                "_y"
-        );
+        DataFrame result =
+                new RightJoin().join(left, right, List.of("id", "country"), List.of("id", "country"), "_x", "_y");
 
         assertAll(
                 () -> assertNotNull(result),
@@ -104,7 +89,6 @@ class RightJoinTest {
 
                 // row 1 -> null + DE + 80
                 () -> assertTrue(result.getColumn("name").isNull(1)),
-                () -> assertEquals(80, result.getColumn("score").get(1))
-        );
+                () -> assertEquals(80, result.getColumn("score").get(1)));
     }
 }

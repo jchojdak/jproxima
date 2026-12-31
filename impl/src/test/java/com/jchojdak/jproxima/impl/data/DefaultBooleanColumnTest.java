@@ -1,21 +1,18 @@
 package com.jchojdak.jproxima.impl.data;
 
-import com.jchojdak.jproxima.data.DataType;
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.jchojdak.jproxima.data.BooleanColumn;
 import com.jchojdak.jproxima.data.BooleanColumnBuilder;
+import com.jchojdak.jproxima.data.DataType;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class DefaultBooleanColumnTest {
 
     private static final String NAME = "testColumn";
 
     private BooleanColumn column(boolean... values) {
-        return BooleanColumnBuilder.init()
-                .name(NAME)
-                .add(values)
-                .build();
+        return BooleanColumnBuilder.init().name(NAME).add(values).build();
     }
 
     private BooleanColumn columnWithNulls() {
@@ -80,9 +77,7 @@ class DefaultBooleanColumnTest {
 
     @Test
     void shouldReturnNullFromGenericGet() {
-        BooleanColumn column = BooleanColumnBuilder.init()
-                .addNull()
-                .build();
+        BooleanColumn column = BooleanColumnBuilder.init().addNull().build();
 
         assertTrue(column.isNull(0));
     }

@@ -2,7 +2,6 @@ package com.jchojdak.jproxima.impl.data.join;
 
 import com.jchojdak.jproxima.data.DataFrame;
 import com.jchojdak.jproxima.data.JoinType;
-
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -22,8 +21,7 @@ public final class DataFrameJoiner {
         register(JoinType.FULL, new FullJoin());
     }
 
-    private DataFrameJoiner() {
-    }
+    private DataFrameJoiner() {}
 
     static void register(JoinType type, JoinStrategy strategy) {
         STRATEGIES.put(type, strategy);
@@ -36,8 +34,7 @@ public final class DataFrameJoiner {
             List<String> leftKeys,
             List<String> rightKeys,
             String leftSuffix,
-            String rightSuffix
-    ) {
+            String rightSuffix) {
         validateKeys(leftKeys, rightKeys);
 
         JoinStrategy strategy = STRATEGIES.get(type);
@@ -45,14 +42,7 @@ public final class DataFrameJoiner {
             throw new IllegalArgumentException("Unsupported join type: " + type);
         }
 
-        return strategy.join(
-                left,
-                right,
-                leftKeys,
-                rightKeys,
-                leftSuffix,
-                rightSuffix
-        );
+        return strategy.join(left, right, leftKeys, rightKeys, leftSuffix, rightSuffix);
     }
 
     /**
@@ -64,10 +54,8 @@ public final class DataFrameJoiner {
         }
 
         if (leftKeys.size() != rightKeys.size()) {
-            throw new IllegalArgumentException(
-                    "Left and right key lists must have the same size, got: "
-                            + leftKeys.size() + " vs " + rightKeys.size()
-            );
+            throw new IllegalArgumentException("Left and right key lists must have the same size, got: "
+                    + leftKeys.size() + " vs " + rightKeys.size());
         }
     }
 }

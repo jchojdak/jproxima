@@ -1,30 +1,22 @@
 package com.jchojdak.jproxima.impl.data;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.jchojdak.jproxima.data.DataType;
 import com.jchojdak.jproxima.data.IntColumn;
 import com.jchojdak.jproxima.data.IntColumnBuilder;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class DefaultIntColumnTest {
 
     private static final String NAME = "testColumn";
 
     private IntColumn column(int... values) {
-        return IntColumnBuilder.init()
-                .name(NAME)
-                .add(values)
-                .build();
+        return IntColumnBuilder.init().name(NAME).add(values).build();
     }
 
     private IntColumn columnWithNulls() {
-        return IntColumnBuilder.init()
-                .name(NAME)
-                .add(10)
-                .addNull()
-                .add(20)
-                .build();
+        return IntColumnBuilder.init().name(NAME).add(10).addNull().add(20).build();
     }
 
     @Test
@@ -80,9 +72,7 @@ class DefaultIntColumnTest {
 
     @Test
     void shouldReturnNullFromGenericGet() {
-        IntColumn column = IntColumnBuilder.init()
-                .addNull()
-                .build();
+        IntColumn column = IntColumnBuilder.init().addNull().build();
 
         assertTrue(column.isNull(0));
     }
@@ -124,7 +114,6 @@ class DefaultIntColumnTest {
         assertEquals(10, column.getInt(0));
     }
 
-
     @Test
     void shouldNotAffectColumnWhenModifyingToArray() {
         IntColumn column = column(10, 20, 30);
@@ -135,7 +124,8 @@ class DefaultIntColumnTest {
         assertEquals(10, column.getInt(0));
     }
 
-    @Test void shouldConvertNullsInToArray() {
+    @Test
+    void shouldConvertNullsInToArray() {
         IntColumn column = columnWithNulls();
 
         Object[] array = column.toArray();

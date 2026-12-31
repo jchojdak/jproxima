@@ -101,7 +101,6 @@ public interface ColumnBuilder {
     @Deprecated(since = "0.2.0")
     static ColumnBuilder create() {
         ServiceLoader<ColumnBuilder> loader = ServiceLoader.load(ColumnBuilder.class);
-        return loader.findFirst()
-                .orElseThrow(() -> new IllegalStateException("No ColumnBuilder implementation found"));
+        return loader.findFirst().orElseThrow(() -> new IllegalStateException("No ColumnBuilder implementation found"));
     }
 }

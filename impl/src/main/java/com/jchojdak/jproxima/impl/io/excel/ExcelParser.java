@@ -5,11 +5,6 @@ import com.jchojdak.jproxima.data.DataFrameBuilder;
 import com.jchojdak.jproxima.data.DataType;
 import com.jchojdak.jproxima.impl.io.type.TypeInferrer;
 import com.jchojdak.jproxima.impl.io.type.ValueConverter;
-import org.dhatim.fastexcel.reader.Cell;
-import org.dhatim.fastexcel.reader.ReadableWorkbook;
-import org.dhatim.fastexcel.reader.Row;
-import org.dhatim.fastexcel.reader.Sheet;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -18,6 +13,10 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.stream.Stream;
+import org.dhatim.fastexcel.reader.Cell;
+import org.dhatim.fastexcel.reader.ReadableWorkbook;
+import org.dhatim.fastexcel.reader.Row;
+import org.dhatim.fastexcel.reader.Sheet;
 
 /**
  * Parses Excel files into DataFrames.
@@ -40,7 +39,7 @@ final class ExcelParser {
 
     DataFrame parse() {
         try (InputStream is = Files.newInputStream(path);
-             ReadableWorkbook wb = new ReadableWorkbook(is)) {
+                ReadableWorkbook wb = new ReadableWorkbook(is)) {
 
             Sheet sheet;
             if (config.sheetName() != null) {
@@ -48,7 +47,8 @@ final class ExcelParser {
                         .orElseThrow(() -> new IllegalArgumentException("Sheet not found: " + config.sheetName()));
             } else {
                 sheet = wb.getSheet(config.sheetIndex())
-                        .orElseThrow(() -> new IllegalArgumentException("Sheet not found at index: " + config.sheetIndex()));
+                        .orElseThrow(
+                                () -> new IllegalArgumentException("Sheet not found at index: " + config.sheetIndex()));
             }
 
             try (Stream<Row> rowsStream = sheet.openStream()) {
@@ -126,7 +126,8 @@ final class ExcelParser {
         return cell == null ? null : cell.getText();
     }
 
-    private void flushBuffers(DataFrameBuilder builder, String[] columnNames, DataType[] types, List<List<Object>> buffers) {
+    private void flushBuffers(
+            DataFrameBuilder builder, String[] columnNames, DataType[] types, List<List<Object>> buffers) {
         for (int i = 0; i < columnNames.length; i++) {
             List<Object> columnBuffer = buffers.get(i);
             if (!columnBuffer.isEmpty()) {

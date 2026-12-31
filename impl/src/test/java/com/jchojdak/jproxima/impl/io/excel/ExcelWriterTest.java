@@ -1,14 +1,13 @@
 package com.jchojdak.jproxima.impl.io.excel;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.jchojdak.jproxima.data.DataFrame;
 import com.jchojdak.jproxima.data.DataFrameBuilder;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class ExcelWriterTest {
 
@@ -17,10 +16,10 @@ class ExcelWriterTest {
 
     private DataFrame generateDataFrame() {
         return DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2, 3})
-                .addColumn("name", new Object[]{"Alice", "Bob", "Jacob"})
-                .addColumn("active", new Object[]{true, false, true})
-                .addColumn("score", new Object[]{10.5, 20.0, 15.5})
+                .addColumn("id", new Object[] {1, 2, 3})
+                .addColumn("name", new Object[] {"Alice", "Bob", "Jacob"})
+                .addColumn("active", new Object[] {true, false, true})
+                .addColumn("score", new Object[] {10.5, 20.0, 15.5})
                 .build();
     }
 
@@ -32,10 +31,7 @@ class ExcelWriterTest {
 
         ExcelWriter.write(output, df);
 
-        assertAll(
-                () -> assertTrue(Files.exists(output)),
-                () -> assertTrue(Files.size(output) > 0)
-        );
+        assertAll(() -> assertTrue(Files.exists(output)), () -> assertTrue(Files.size(output) > 0));
     }
 
     @Test

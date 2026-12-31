@@ -1,16 +1,15 @@
 package com.jchojdak.jproxima.impl.data;
 
-import com.jchojdak.jproxima.data.*;
-import com.jchojdak.jproxima.data.JoinType;
-import com.jchojdak.jproxima.impl.data.join.DataFrameJoiner;
-import org.junit.jupiter.api.Test;
-import org.mockito.MockedStatic;
-
-import java.util.List;
-
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mockStatic;
 import static org.mockito.Mockito.times;
+
+import com.jchojdak.jproxima.data.*;
+import com.jchojdak.jproxima.data.JoinType;
+import com.jchojdak.jproxima.impl.data.join.DataFrameJoiner;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 class DefaultDataFrameTest {
 
@@ -24,8 +23,8 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnCorrectColumnCount() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .addColumn("col2", new Object[]{"a", "b"})
+                .addColumn("col1", new Object[] {1, 2})
+                .addColumn("col2", new Object[] {"a", "b"})
                 .build();
 
         assertEquals(2, df.columnCount());
@@ -34,7 +33,7 @@ class DefaultDataFrameTest {
     @Test
     void shouldGetColumnByName() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
+                .addColumn("col1", new Object[] {1, 2, 3})
                 .build();
 
         Column result = df.getColumn("col1");
@@ -46,9 +45,9 @@ class DefaultDataFrameTest {
     @Test
     void shouldGetMultipleColumnsByNames() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .addColumn("col2", new Object[]{"a", "b"})
-                .addColumn("col3", new Object[]{true, false})
+                .addColumn("col1", new Object[] {1, 2})
+                .addColumn("col2", new Object[] {"a", "b"})
+                .addColumn("col3", new Object[] {true, false})
                 .build();
 
         DataFrame result = df.getColumns("col1", "col3");
@@ -62,27 +61,23 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnColumnNamesInOrder() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .addColumn("col2", new Object[]{"a", "b"})
+                .addColumn("col1", new Object[] {1, 2})
+                .addColumn("col2", new Object[] {"a", "b"})
                 .build();
 
         List<String> names = df.getColumnNames();
 
-        assertAll(
-                () -> assertEquals(2, names.size()),
-                () -> assertEquals(List.of("col1", "col2"), names)
-        );
+        assertAll(() -> assertEquals(2, names.size()), () -> assertEquals(List.of("col1", "col2"), names));
     }
 
     @Test
     void shouldAddNewColumnWithoutName() {
-        DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .build();
+        DataFrame df =
+                DataFrameBuilder.create().addColumn("col1", new Object[] {1, 2}).build();
 
         Column newColumn = StringColumnBuilder.init()
                 .name("col2")
-                .add(new String[]{"a", "b"})
+                .add(new String[] {"a", "b"})
                 .build();
 
         DataFrame result = df.addColumn(newColumn);
@@ -95,13 +90,12 @@ class DefaultDataFrameTest {
     void shouldAddNewColumnWithName() {
         String name = "col2";
 
-        DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .build();
+        DataFrame df =
+                DataFrameBuilder.create().addColumn("col1", new Object[] {1, 2}).build();
 
         Column newColumn = StringColumnBuilder.init()
                 .name(name)
-                .add(new String[]{"a", "b"})
+                .add(new String[] {"a", "b"})
                 .build();
 
         DataFrame result = df.addColumn(name, newColumn);
@@ -113,8 +107,8 @@ class DefaultDataFrameTest {
     @Test
     void shouldDropColumn() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .addColumn("col2", new Object[]{"a", "b"})
+                .addColumn("col1", new Object[] {1, 2})
+                .addColumn("col2", new Object[] {"a", "b"})
                 .build();
 
         DataFrame result = df.dropColumn("col1");
@@ -137,7 +131,7 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnFirstNRowsWhenHeadCalled() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3, 4, 5})
+                .addColumn("col1", new Object[] {1, 2, 3, 4, 5})
                 .build();
 
         DataFrame result = df.head(3);
@@ -161,7 +155,7 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnLastNRowsWhenTailCalled() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3, 4, 5})
+                .addColumn("col1", new Object[] {1, 2, 3, 4, 5})
                 .build();
 
         DataFrame result = df.tail(3);
@@ -174,9 +168,8 @@ class DefaultDataFrameTest {
 
     @Test
     void shouldReturnAllRowsWhenTailRequestsMoreThanAvailable() {
-        DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .build();
+        DataFrame df =
+                DataFrameBuilder.create().addColumn("col1", new Object[] {1, 2}).build();
 
         DataFrame result = df.tail(10);
 
@@ -186,8 +179,8 @@ class DefaultDataFrameTest {
     @Test
     void shouldConvertToArrayCorrectly() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .addColumn("col2", new Object[]{"a", "b"})
+                .addColumn("col1", new Object[] {1, 2})
+                .addColumn("col2", new Object[] {"a", "b"})
                 .build();
 
         Object[][] result = df.toArray();
@@ -212,8 +205,8 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnStringForNonEmptyDataFrame() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
-                .addColumn("col2", new Object[]{"a", "b", "c"})
+                .addColumn("col1", new Object[] {1, 2, 3})
+                .addColumn("col2", new Object[] {"a", "b", "c"})
                 .build();
 
         String result = df.toString();
@@ -232,7 +225,7 @@ class DefaultDataFrameTest {
     @Test
     void shouldRespectDisplayLimitInToString() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3, 4, 5})
+                .addColumn("col1", new Object[] {1, 2, 3, 4, 5})
                 .build();
 
         String result = df.toString(3);
@@ -259,13 +252,13 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnCorrectDataFrameEquals() {
         DataFrame df1 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
-                .addColumn("col2", new Object[]{"a", "b", "c"})
+                .addColumn("col1", new Object[] {1, 2, 3})
+                .addColumn("col2", new Object[] {"a", "b", "c"})
                 .build();
 
         DataFrame df2 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
-                .addColumn("col2", new Object[]{"a", "b", "c"})
+                .addColumn("col1", new Object[] {1, 2, 3})
+                .addColumn("col2", new Object[] {"a", "b", "c"})
                 .build();
 
         assertEquals(df1, df2);
@@ -274,7 +267,7 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnFalseWhenComparedToNull() {
         DataFrame df = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
+                .addColumn("col1", new Object[] {1, 2, 3})
                 .build();
 
         assertNotEquals(null, df);
@@ -283,12 +276,11 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnFalseWhenRowCountsDiffer() {
         DataFrame df1 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
+                .addColumn("col1", new Object[] {1, 2, 3})
                 .build();
 
-        DataFrame df2 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .build();
+        DataFrame df2 =
+                DataFrameBuilder.create().addColumn("col1", new Object[] {1, 2}).build();
 
         assertNotEquals(df1, df2);
     }
@@ -296,13 +288,12 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnFalseWhenColumnCountsDiffer() {
         DataFrame df1 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .addColumn("col2", new Object[]{"a", "b"})
+                .addColumn("col1", new Object[] {1, 2})
+                .addColumn("col2", new Object[] {"a", "b"})
                 .build();
 
-        DataFrame df2 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .build();
+        DataFrame df2 =
+                DataFrameBuilder.create().addColumn("col1", new Object[] {1, 2}).build();
 
         assertNotEquals(df1, df2);
     }
@@ -310,11 +301,11 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnFalseWhenColumnNamesAreDifferent() {
         DataFrame df1 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
+                .addColumn("col1", new Object[] {1, 2, 3})
                 .build();
 
         DataFrame df2 = DataFrameBuilder.create()
-                .addColumn("col2", new Object[]{1, 2, 3})
+                .addColumn("col2", new Object[] {1, 2, 3})
                 .build();
 
         assertNotEquals(df1, df2);
@@ -323,13 +314,13 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnFalseWhenColumnOrderIsDifferent() {
         DataFrame df1 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2})
-                .addColumn("col2", new Object[]{"a", "b"})
+                .addColumn("col1", new Object[] {1, 2})
+                .addColumn("col2", new Object[] {"a", "b"})
                 .build();
 
         DataFrame df2 = DataFrameBuilder.create()
-                .addColumn("col2", new Object[]{"a", "b"})
-                .addColumn("col1", new Object[]{1, 2})
+                .addColumn("col2", new Object[] {"a", "b"})
+                .addColumn("col1", new Object[] {1, 2})
                 .build();
 
         assertNotEquals(df1, df2);
@@ -338,11 +329,11 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnFalseWhenColumnValuesAreDifferent() {
         DataFrame df1 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
+                .addColumn("col1", new Object[] {1, 2, 3})
                 .build();
 
         DataFrame df2 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 99})
+                .addColumn("col1", new Object[] {1, 2, 99})
                 .build();
 
         assertNotEquals(df1, df2);
@@ -359,13 +350,13 @@ class DefaultDataFrameTest {
     @Test
     void shouldReturnCorrectDataFrameHashCode() {
         DataFrame df1 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
-                .addColumn("col2", new Object[]{"a", "b", "c"})
+                .addColumn("col1", new Object[] {1, 2, 3})
+                .addColumn("col2", new Object[] {"a", "b", "c"})
                 .build();
 
         DataFrame df2 = DataFrameBuilder.create()
-                .addColumn("col1", new Object[]{1, 2, 3})
-                .addColumn("col2", new Object[]{"a", "b", "c"})
+                .addColumn("col1", new Object[] {1, 2, 3})
+                .addColumn("col2", new Object[] {"a", "b", "c"})
                 .build();
 
         assertEquals(df1.hashCode(), df2.hashCode());
@@ -374,18 +365,17 @@ class DefaultDataFrameTest {
     @Test
     void shouldDelegateJoinToDataFrameJoiner() {
         DataFrame left = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2, 3})
-                .addColumn("name", new Object[]{"Alice", "Bob", "Charlie"})
+                .addColumn("id", new Object[] {1, 2, 3})
+                .addColumn("name", new Object[] {"Alice", "Bob", "Charlie"})
                 .build();
 
         DataFrame right = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{2, 3, 4})
-                .addColumn("city", new Object[]{"Warsaw", "Krakow", "Pulawy"})
+                .addColumn("id", new Object[] {2, 3, 4})
+                .addColumn("city", new Object[] {"Warsaw", "Krakow", "Pulawy"})
                 .build();
 
-        DataFrame mockResult = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{2, 3})
-                .build();
+        DataFrame mockResult =
+                DataFrameBuilder.create().addColumn("id", new Object[] {2, 3}).build();
 
         List<String> leftKeys = List.of("id");
         List<String> rightKeys = List.of("id");
@@ -394,36 +384,17 @@ class DefaultDataFrameTest {
 
         try (MockedStatic<DataFrameJoiner> mocked = mockStatic(DataFrameJoiner.class)) {
             mocked.when(() -> DataFrameJoiner.join(
-                            left,
-                            right,
-                            JoinType.INNER,
-                            leftKeys,
-                            rightKeys,
-                            leftSuffix,
-                            rightSuffix
-                    ))
+                            left, right, JoinType.INNER, leftKeys, rightKeys, leftSuffix, rightSuffix))
                     .thenReturn(mockResult);
 
-            DataFrame result = left.join(
-                    right,
-                    JoinType.INNER,
-                    leftKeys,
-                    rightKeys,
-                    leftSuffix,
-                    rightSuffix
-            );
+            DataFrame result = left.join(right, JoinType.INNER, leftKeys, rightKeys, leftSuffix, rightSuffix);
 
             assertEquals(mockResult, result);
 
-            mocked.verify(() -> DataFrameJoiner.join(
-                    left,
-                    right,
-                    JoinType.INNER,
-                    leftKeys,
-                    rightKeys,
-                    leftSuffix,
-                    rightSuffix
-            ), times(1));
+            mocked.verify(
+                    () -> DataFrameJoiner.join(
+                            left, right, JoinType.INNER, leftKeys, rightKeys, leftSuffix, rightSuffix),
+                    times(1));
         }
     }
 }

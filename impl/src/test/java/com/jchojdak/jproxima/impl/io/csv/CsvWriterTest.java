@@ -1,15 +1,14 @@
 package com.jchojdak.jproxima.impl.io.csv;
 
-import com.jchojdak.jproxima.data.*;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.*;
 
+import com.jchojdak.jproxima.data.*;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class CsvWriterTest {
 
@@ -17,24 +16,21 @@ class CsvWriterTest {
     Path tempDir;
 
     private List<Column> generateColumns() {
-        Column id = IntColumnBuilder.init()
-                .name("id")
-                .add(new int[]{1, 2, 3})
-                .build();
+        Column id = IntColumnBuilder.init().name("id").add(new int[] {1, 2, 3}).build();
 
         Column name = StringColumnBuilder.init()
                 .name("name")
-                .add(new String[]{"Alice", "Bob", "Jacob"})
+                .add(new String[] {"Alice", "Bob", "Jacob"})
                 .build();
 
         Column active = BooleanColumnBuilder.init()
                 .name("active")
-                .add(new boolean[]{true, false, true})
+                .add(new boolean[] {true, false, true})
                 .build();
 
         Column score = DoubleColumnBuilder.init()
                 .name("score")
-                .add(new double[]{10.5, 20.0, 15.5})
+                .add(new double[] {10.5, 20.0, 15.5})
                 .build();
 
         return List.of(id, name, active, score);
@@ -53,8 +49,7 @@ class CsvWriterTest {
                 () -> assertEquals("id,name,active,score", lines.getFirst()),
                 () -> assertEquals("1,Alice,true,10.5", lines.get(1)),
                 () -> assertEquals("2,Bob,false,20.0", lines.get(2)),
-                () -> assertEquals("3,Jacob,true,15.5", lines.get(3))
-        );
+                () -> assertEquals("3,Jacob,true,15.5", lines.get(3)));
     }
 
     @Test
@@ -63,7 +58,7 @@ class CsvWriterTest {
 
         Column text = StringColumnBuilder.init()
                 .name("text")
-                .add(new String[]{"a,b", "c\"d", "e\nf"})
+                .add(new String[] {"a,b", "c\"d", "e\nf"})
                 .build();
 
         CsvWriter.write(output.toString(), List.of(text));
@@ -74,8 +69,7 @@ class CsvWriterTest {
         assertAll(
                 () -> assertTrue(normalized.contains("\"a,b\"")),
                 () -> assertTrue(normalized.contains("\"c\"\"d\"")),
-                () -> assertTrue(normalized.contains("\"e\nf\""))
-        );
+                () -> assertTrue(normalized.contains("\"e\nf\"")));
     }
 
     @Test
@@ -83,10 +77,7 @@ class CsvWriterTest {
         Path invalidPath = Path.of("/this/path/does/not/exist/test.csv");
         List<Column> columns = generateColumns();
 
-        Exception exception = assertThrows(
-                CsvWriteException.class,
-                () -> CsvWriter.write(invalidPath, columns)
-        );
+        Exception exception = assertThrows(CsvWriteException.class, () -> CsvWriter.write(invalidPath, columns));
 
         assertTrue(exception.getMessage().contains("Error writing CSV file"));
     }

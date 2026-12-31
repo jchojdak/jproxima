@@ -2,7 +2,6 @@ package com.jchojdak.jproxima.impl.data;
 
 import com.jchojdak.jproxima.data.BooleanColumn;
 import com.jchojdak.jproxima.data.DataType;
-
 import java.util.Arrays;
 import java.util.BitSet;
 

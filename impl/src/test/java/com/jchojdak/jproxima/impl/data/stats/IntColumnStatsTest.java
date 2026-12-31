@@ -1,14 +1,13 @@
 package com.jchojdak.jproxima.impl.data.stats;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import com.jchojdak.jproxima.data.ColumnStats;
 import com.jchojdak.jproxima.data.IntColumn;
 import com.jchojdak.jproxima.data.IntColumnBuilder;
-import org.junit.jupiter.api.Test;
-
 import java.util.concurrent.CountDownLatch;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.Test;
 
 class IntColumnStatsTest {
 
@@ -16,7 +15,7 @@ class IntColumnStatsTest {
     void shouldReturnMinValue() {
         IntColumn column = IntColumnBuilder.init()
                 .name("numbers")
-                .add(new int[]{5, 2, 9, 1, 7})
+                .add(new int[] {5, 2, 9, 1, 7})
                 .build();
 
         ColumnStats stats = new IntColumnStats(column);
@@ -28,7 +27,7 @@ class IntColumnStatsTest {
     void shouldReturnMaxValue() {
         IntColumn column = IntColumnBuilder.init()
                 .name("numbers")
-                .add(new int[]{5, 2, 9, 1, 7})
+                .add(new int[] {5, 2, 9, 1, 7})
                 .build();
 
         ColumnStats stats = new IntColumnStats(column);
@@ -40,7 +39,7 @@ class IntColumnStatsTest {
     void shouldReturnAverageValue() {
         IntColumn column = IntColumnBuilder.init()
                 .name("numbers")
-                .add(new int[]{1, 2, 3, 4})
+                .add(new int[] {1, 2, 3, 4})
                 .build();
 
         ColumnStats stats = new IntColumnStats(column);
@@ -52,7 +51,7 @@ class IntColumnStatsTest {
     void shouldReturnSumValue() {
         IntColumn column = IntColumnBuilder.init()
                 .name("numbers")
-                .add(new int[]{1, 2, 3, 4})
+                .add(new int[] {1, 2, 3, 4})
                 .build();
 
         ColumnStats stats = new IntColumnStats(column);
@@ -94,11 +93,8 @@ class IntColumnStatsTest {
 
     @Test
     void shouldThrowExceptionWhenCalculatingMinForEmptyColumn() {
-        IntColumn column = IntColumnBuilder.init()
-                .name("numbers")
-                .addNull()
-                .addNull()
-                .build();
+        IntColumn column =
+                IntColumnBuilder.init().name("numbers").addNull().addNull().build();
 
         ColumnStats stats = new IntColumnStats(column);
 
@@ -107,11 +103,8 @@ class IntColumnStatsTest {
 
     @Test
     void shouldThrowExceptionWhenCalculatingMaxForEmptyColumn() {
-        IntColumn column = IntColumnBuilder.init()
-                .name("numbers")
-                .addNull()
-                .addNull()
-                .build();
+        IntColumn column =
+                IntColumnBuilder.init().name("numbers").addNull().addNull().build();
 
         ColumnStats stats = new IntColumnStats(column);
 
@@ -120,11 +113,8 @@ class IntColumnStatsTest {
 
     @Test
     void shouldThrowExceptionWhenCalculatingAverageForEmptyColumn() {
-        IntColumn column = IntColumnBuilder.init()
-                .name("numbers")
-                .addNull()
-                .addNull()
-                .build();
+        IntColumn column =
+                IntColumnBuilder.init().name("numbers").addNull().addNull().build();
 
         ColumnStats stats = new IntColumnStats(column);
 
@@ -135,7 +125,7 @@ class IntColumnStatsTest {
     void shouldReturnConsistentResultsUnderConcurrentAccess() throws InterruptedException {
         IntColumn column = IntColumnBuilder.init()
                 .name("numbers")
-                .add(new int[]{5, 2, 9, 1, 7})
+                .add(new int[] {5, 2, 9, 1, 7})
                 .build();
 
         ColumnStats stats = new IntColumnStats(column);
@@ -151,16 +141,17 @@ class IntColumnStatsTest {
         for (int i = 0; i < threadCount; i++) {
             final int idx = i;
             new Thread(() -> {
-                ready.countDown();
-                try {
-                    start.await();
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-                minResults[idx] = stats.min();
-                maxResults[idx] = stats.max();
-                done.countDown();
-            }).start();
+                        ready.countDown();
+                        try {
+                            start.await();
+                        } catch (InterruptedException e) {
+                            Thread.currentThread().interrupt();
+                        }
+                        minResults[idx] = stats.min();
+                        maxResults[idx] = stats.max();
+                        done.countDown();
+                    })
+                    .start();
         }
 
         ready.await();

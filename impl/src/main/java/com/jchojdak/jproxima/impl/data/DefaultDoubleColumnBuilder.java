@@ -2,7 +2,6 @@ package com.jchojdak.jproxima.impl.data;
 
 import com.jchojdak.jproxima.data.DoubleColumn;
 import com.jchojdak.jproxima.data.DoubleColumnBuilder;
-
 import java.util.Arrays;
 import java.util.BitSet;
 

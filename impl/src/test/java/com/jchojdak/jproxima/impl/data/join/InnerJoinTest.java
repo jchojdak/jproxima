@@ -1,12 +1,11 @@
 package com.jchojdak.jproxima.impl.data.join;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.jchojdak.jproxima.data.DataFrame;
 import com.jchojdak.jproxima.data.DataFrameBuilder;
-import org.junit.jupiter.api.Test;
-
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 
 class InnerJoinTest {
 
@@ -24,23 +23,16 @@ class InnerJoinTest {
         //  3 | 85
 
         DataFrame left = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 2, 3})
-                .addColumn("name", new Object[]{"Alice", "Bob", "Carol"})
+                .addColumn("id", new Object[] {1, 2, 3})
+                .addColumn("name", new Object[] {"Alice", "Bob", "Carol"})
                 .build();
 
         DataFrame right = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 3})
-                .addColumn("score", new Object[]{90, 85})
+                .addColumn("id", new Object[] {1, 3})
+                .addColumn("score", new Object[] {90, 85})
                 .build();
 
-        DataFrame result = new InnerJoin().join(
-                left,
-                right,
-                List.of("id"),
-                List.of("id"),
-                "_x",
-                "_y"
-        );
+        DataFrame result = new InnerJoin().join(left, right, List.of("id"), List.of("id"), "_x", "_y");
 
         assertAll(
                 () -> assertNotNull(result),
@@ -54,8 +46,7 @@ class InnerJoinTest {
                 // row 1 -> 3 + Carol + 85
                 () -> assertEquals(3, result.getColumn("id").get(1)),
                 () -> assertEquals("Carol", result.getColumn("name").get(1)),
-                () -> assertEquals(85, result.getColumn("score").get(1))
-        );
+                () -> assertEquals(85, result.getColumn("score").get(1)));
     }
 
     @Test
@@ -73,25 +64,19 @@ class InnerJoinTest {
         // 2  | DE      | 70
 
         DataFrame left = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 1, 2})
-                .addColumn("country", new Object[]{"PL", "DE", "PL"})
-                .addColumn("name", new Object[]{"Alice", "Bob", "Carol"})
+                .addColumn("id", new Object[] {1, 1, 2})
+                .addColumn("country", new Object[] {"PL", "DE", "PL"})
+                .addColumn("name", new Object[] {"Alice", "Bob", "Carol"})
                 .build();
 
         DataFrame right = DataFrameBuilder.create()
-                .addColumn("id", new Object[]{1, 1, 2})
-                .addColumn("country", new Object[]{"PL", "DE", "DE"})
-                .addColumn("score", new Object[]{90, 80, 70})
+                .addColumn("id", new Object[] {1, 1, 2})
+                .addColumn("country", new Object[] {"PL", "DE", "DE"})
+                .addColumn("score", new Object[] {90, 80, 70})
                 .build();
 
-        DataFrame result = new InnerJoin().join(
-                left,
-                right,
-                List.of("id", "country"),
-                List.of("id", "country"),
-                "_x",
-                "_y"
-        );
+        DataFrame result =
+                new InnerJoin().join(left, right, List.of("id", "country"), List.of("id", "country"), "_x", "_y");
 
         assertAll(
                 () -> assertNotNull(result),
@@ -107,7 +92,6 @@ class InnerJoinTest {
                 () -> assertEquals(1, result.getColumn("id").get(1)),
                 () -> assertEquals("DE", result.getColumn("country").get(1)),
                 () -> assertEquals("Bob", result.getColumn("name").get(1)),
-                () -> assertEquals(80, result.getColumn("score").get(1))
-        );
+                () -> assertEquals(80, result.getColumn("score").get(1)));
     }
 }

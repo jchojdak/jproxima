@@ -1,21 +1,18 @@
 package com.jchojdak.jproxima.impl.data;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 import com.jchojdak.jproxima.data.DataType;
 import com.jchojdak.jproxima.data.DoubleColumn;
 import com.jchojdak.jproxima.data.DoubleColumnBuilder;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class DefaultDoubleColumnTest {
 
     private static final String NAME = "testColumn";
 
     private DoubleColumn column(double... values) {
-        return DoubleColumnBuilder.init()
-                .name(NAME)
-                .add(values)
-                .build();
+        return DoubleColumnBuilder.init().name(NAME).add(values).build();
     }
 
     private DoubleColumn columnWithNulls() {
@@ -80,9 +77,7 @@ class DefaultDoubleColumnTest {
 
     @Test
     void shouldReturnNullFromGenericGet() {
-        DoubleColumn column = DoubleColumnBuilder.init()
-                .addNull()
-                .build();
+        DoubleColumn column = DoubleColumnBuilder.init().addNull().build();
 
         assertTrue(column.isNull(0));
     }
